@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # The PHP application service
+  app:
+    build: .
+    container_name: coffee_app
+    ports:
+      - "4000:80"
+    environment:
+      - DB_HOST=db
+      - DB_NAME=coffee_db
+      - DB_USER=root
+      - DB_PASS=${DB_ROOT_PASSWORD:-root}
+    depends_on:
+      - db
+    networks:
+      - coffee_network
+
+  # The MariaDB database service
+  db:
+    image: mariadb:latest
+    container_name: coffee_db_container
+    restart: always
+    environment:
+      - MARIADB_DATABASE=coffee_db
+      - MARIADB_ROOT_PASSWORD=${DB_ROOT_PASSWORD:-root}
+    volumes:
+      - ./schema.sql:/docker-entrypoint-initdb.d/init.sql
+      - coffee_db_data:/var/lib/mysql
+    networks:
+      - coffee_network
+
+networks:
+  coffee_network:
+    driver: bridge
+
+volumes:
+  coffee_db_data:

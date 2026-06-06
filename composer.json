@@ -1,0 +1,22 @@
+{
+    "name": "coffee/marketplace",
+    "description": "Coffee — Premium Coffee Multi-Vendor Marketplace",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "phpmailer/phpmailer": "^6.9"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "echo 'Coffee Marketplace installed successfully!'"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

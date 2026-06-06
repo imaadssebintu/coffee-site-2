@@ -1,0 +1,22 @@
+# Local environment configuration
+.env
+
+# Dependencies
+/vendor/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Uploads (keep structure, ignore files)
+assets/uploads/*
+!assets/uploads/.gitkeep
+
+# Logs
+*.log

@@ -1,0 +1,51 @@
+name: Deploy Coffee Connect
+
+on:
+  push:
+    branches:
+      - main # Or the name of your primary branch
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Prepare Remote Server
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SERVER_USER }}
+          password: ${{ secrets.SERVER_PASSWORD }}
+          script: |
+            mkdir -p /home/${{ secrets.SERVER_USER }}/coffee-site
+
+      - name: Transfer Files to Server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SERVER_USER }}
+          password: ${{ secrets.SERVER_PASSWORD }}
+          # Exclude git and github folders to keep transfer clean
+          source: ".,!.git,!.github"
+          target: "/home/${{ secrets.SERVER_USER }}/coffee-site"
+          overwrite: true
+          debug: true
+
+      - name: Deploy with Docker Compose
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SERVER_USER }}
+          password: ${{ secrets.SERVER_PASSWORD }}
+          script: |
+            cd /home/${{ secrets.SERVER_USER }}/coffee-site
+            # Set the DB root password from secrets for the compose environment
+            export DB_ROOT_PASSWORD=${{ secrets.DB_ROOT_PASSWORD }}
+            # Build and start the containers
+            docker compose down
+            docker compose up -d --build
+            # Verify containers are running
+            docker ps | grep coffee
