@@ -5,8 +5,7 @@ require_once __DIR__ . '/../includes/helpers.php';
 
 // Guard: Must be logged in
 if (!isset($_SESSION['user_id'])) {
-    header("Location: /login?redirect=/dashboard");
-    exit;
+    redirect('/login?redirect=/dashboard');
 }
 
 $user_id = $_SESSION['user_id'];

@@ -86,8 +86,7 @@ class Auth
             if ($redirect !== '/') {
                 $loginUrl .= '?redirect=' . urlencode($redirect);
             }
-            header("Location: $loginUrl");
-            exit;
+            redirect($loginUrl);
         }
     }
 
@@ -101,8 +100,7 @@ class Auth
 
         $userRole = $_SESSION['user_role'] ?? '';
         if (!in_array($userRole, $roles, true)) {
-            header("Location: /");
-            exit;
+            redirect('/');
         }
     }
 

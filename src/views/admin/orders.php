@@ -4,8 +4,7 @@ require_once __DIR__ . '/../../includes/db.php';
 
 // Guard: Admin only
 if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'ADMIN') {
-    header("Location: /login");
-    exit;
+    redirect('/login');
 }
 
 // Custom layout flags — suppress public header/footer

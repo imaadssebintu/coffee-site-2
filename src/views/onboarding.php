@@ -5,8 +5,7 @@ require_once __DIR__ . '/../includes/helpers.php';
 
 // Guard: Must be logged in and must be ADMIN or FARMER
 if (!isset($_SESSION['user_id']) || !in_array($_SESSION['user_role'], ['ADMIN', 'FARMER'])) {
-    header("Location: /login");
-    exit;
+    redirect('/login');
 }
 
 $user_id = $_SESSION['user_id'];
@@ -19,8 +18,7 @@ try {
     $stmt = db()->prepare("SELECT id FROM stores WHERE user_id = ?");
     $stmt->execute([$user_id]);
     if ($stmt->fetch()) {
-        header("Location: " . ($user_role === 'ADMIN' ? '/admin' : '/farmer'));
-        exit;
+        redirect($user_role === 'ADMIN' ? '/admin' : '/farmer');
     }
 } catch (PDOException $e) {
     $error = "Database error: " . $e->getMessage();
@@ -60,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 
                 $message = "Your shop has been created! Redirecting to your dashboard...";
                 $redirect = ($user_role === 'ADMIN' ? '/admin' : '/farmer');
-                header("Refresh: 3; url=$redirect");
+                header("Refresh: 3; url=" . url($redirect));
             }
         } catch (PDOException $e) {
             $error = "Error creating shop: " . $e->getMessage();

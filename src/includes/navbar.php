@@ -19,9 +19,13 @@ if (isset($_SESSION['cart']) && is_array($_SESSION['cart'])) {
             </a>
 
             <?php
-            // Determine active page
+            // Determine active page — strip base path for subdirectory deployment
             $currentPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
             $currentPath = rtrim($currentPath, '/') ?: '/';
+            $base = base_path();
+            if ($base !== '' && strpos($currentPath, $base) === 0) {
+                $currentPath = substr($currentPath, strlen($base)) ?: '/';
+            }
             $isHome = $currentPath === '/';
             $isShop = $currentPath === '/shop' || str_starts_with($currentPath, '/shop/');
             $isAbout = $currentPath === '/about';

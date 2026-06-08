@@ -16,6 +16,36 @@ function uuidv4() {
     return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
 }
 /**
+ * Get the base URL path for subdirectory deployments (e.g. XAMPP with /coffee-site/).
+ * Returns '' when running at the document root.
+ */
+function base_path(): string {
+    static $base = null;
+    if ($base === null) {
+        $base = dirname($_SERVER['SCRIPT_NAME']);
+        $base = ($base === '/' || $base === '\\') ? '' : $base;
+    }
+    return $base;
+}
+
+/**
+ * Prepend the base path to a URL, for use in server-side redirects.
+ */
+ function url(string $path): string {
+    if ($path === '') return $path;
+    return base_path() . $path;
+}
+
+/**
+ * Redirect to a path, accounting for the subdirectory base path.
+ * Calls exit after setting the Location header.
+ */
+function redirect(string $path): void {
+    header('Location: ' . url($path));
+    exit;
+}
+
+/**
  * Simple .env loader.
  */
 function loadEnv($path) {

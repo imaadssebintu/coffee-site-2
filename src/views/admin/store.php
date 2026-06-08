@@ -5,8 +5,7 @@ require_once __DIR__ . '/../../includes/helpers.php';
 
 // Guard: Admin only
 if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'ADMIN') {
-    header("Location: /login");
-    exit;
+    redirect('/login');
 }
 
 $user_id = $_SESSION['user_id'];

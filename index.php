@@ -80,6 +80,17 @@ $router->getWithParam('/order/{id}',      'id',             __DIR__ . '/src/view
 // Resolve Route
 // -------------------------------------------------------
 $request_uri = $_SERVER['REQUEST_URI'];
+
+// Strip base path to support subdirectory deployments (e.g. XAMPP with /coffee-site/)
+$base_path = dirname($_SERVER['SCRIPT_NAME']);
+if ($base_path !== '/' && $base_path !== '\\') {
+    $path = parse_url($request_uri, PHP_URL_PATH);
+    if (strpos($path, $base_path) === 0) {
+        $path = substr($path, strlen($base_path)) ?: '/';
+    }
+    $request_uri = $path;
+}
+
 $view = $router->resolve($request_uri);
 
 if ($view !== null) {
@@ -90,8 +101,7 @@ if ($view !== null) {
     $path = rtrim($path, '/');
     if ($path === '/product' || $path === '/farmer/categories') {
         // /farmer/categories route doesn't exist yet; redirect to farmer dashboard
-        header("Location: /shop");
-        exit;
+        redirect('/shop');
     }
 
     http_response_code(404);

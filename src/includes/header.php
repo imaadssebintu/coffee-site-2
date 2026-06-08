@@ -3,6 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="<?= rtrim(dirname($_SERVER['SCRIPT_NAME']), '\\/') ?>/" />
+    <script>
+        // Auto-fix absolute-path URLs for subdirectory deployments (e.g. XAMPP with /coffee-site/)
+        // The <base> tag only affects relative URLs, NOT absolute-path URLs like href="/login".
+        // Run on DOMContentLoaded so all body elements are available.
+        document.addEventListener('DOMContentLoaded', function() {
+            var baseEl = document.querySelector('base');
+            if (!baseEl) return;
+            var base = baseEl.getAttribute('href').replace(/\/+$/, '');
+            if (!base) return; // running at document root, nothing to fix
+
+            function fixAttr(selector, attr) {
+                document.querySelectorAll(selector).forEach(function(el) {
+                    var val = el.getAttribute(attr);
+                    if (!val || val.charAt(0) !== '/') return;
+                    // Skip protocol-relative (//) and fully-qualified URLs
+                    if (val.charAt(1) === '/' || val.startsWith('http')) return;
+                    // Skip if already prefixed
+                    if (val.startsWith(base)) return;
+                    el.setAttribute(attr, base + val);
+                });
+            }
+
+            fixAttr('a[href^="/"]', 'href');
+            fixAttr('form[action^="/"]', 'action');
+            fixAttr('img[src^="/"]', 'src');
+        });
+    </script>
     <title>Coffee Connect — Premium Coffee Market</title>
     <!-- Tailwind CSS Play CDN -->
     <script src="https://cdn.tailwindcss.com"></script>

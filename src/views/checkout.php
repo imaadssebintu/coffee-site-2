@@ -6,8 +6,7 @@ require_once __DIR__ . '/../includes/helpers.php';
 // Guard: Cart must not be empty
 $cart = isset($_SESSION['cart']) ? $_SESSION['cart'] : [];
 if (empty($cart)) {
-    header("Location: /cart");
-    exit;
+    redirect('/cart');
 }
 
 $user_id = $_SESSION['user_id'] ?? null;
@@ -110,8 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                 $_SESSION['last_orders'] = $placedOrderIds;
             }
             
-            header("Location: /order-success");
-            exit;
+            redirect('/order-success');
 
         } catch (Exception $e) {
             db()->rollBack();

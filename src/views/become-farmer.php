@@ -4,8 +4,7 @@ require_once __DIR__ . '/../includes/db.php';
 
 // Guard: User only
 if (!isset($_SESSION['user_id'])) {
-    header("Location: /login?redirect=/become-farmer");
-    exit;
+    redirect('/login?redirect=/become-farmer');
 }
 
 $user_id = $_SESSION['user_id'];
@@ -17,8 +16,7 @@ $existing_store = $stmt->fetch();
 
 if ($existing_store) {
     if ($existing_store['status'] === 'approved') {
-        header("Location: /farmer");
-        exit;
+        redirect('/farmer');
     }
 }
 

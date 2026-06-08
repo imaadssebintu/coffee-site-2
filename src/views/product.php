@@ -8,16 +8,14 @@ require_once __DIR__ . '/../includes/helpers.php';
 $productId = isset($_GET['id']) ? $_GET['id'] : '';
 
 if (!$productId) {
-    header("Location: /shop");
-    exit;
+    redirect('/shop');
 }
 
 try {
     // --- Handle Review Submission ---
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'submit_review') {
         if (!isset($_SESSION['user_id'])) {
-            header("Location: /login");
-            exit;
+            redirect('/login');
         }
 
         $rating = (int)($_POST['rating'] ?? 5);

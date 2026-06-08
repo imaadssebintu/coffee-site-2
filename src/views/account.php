@@ -5,8 +5,7 @@ require_once __DIR__ . '/../includes/db.php';
 
 // Guard: User only
 if (!isset($_SESSION['user_id'])) {
-    header("Location: /login?redirect=/account");
-    exit;
+    redirect('/login?redirect=/account');
 }
 
 $user_id = $_SESSION['user_id'];

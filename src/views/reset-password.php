@@ -9,8 +9,7 @@ $error = '';
 $success = false;
 
 if (empty($token)) {
-    header("Location: /login");
-    exit;
+    redirect('/login');
 }
 
 try {

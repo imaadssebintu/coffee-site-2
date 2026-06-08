@@ -5,8 +5,7 @@ require_once __DIR__ . '/../../includes/helpers.php';
 
 // Guard: Farmer only
 if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'FARMER') {
-    header("Location: /login");
-    exit;
+    redirect('/login');
 }
 
 $user_id = $_SESSION['user_id'];
@@ -34,8 +33,7 @@ try {
 }
 
 if ($status !== 'approved') {
-    header("Location: /farmer");
-    exit;
+    redirect('/farmer');
 }
 
 // --- Handle Form Actions ---

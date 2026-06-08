@@ -5,8 +5,7 @@ require_once __DIR__ . '/../includes/db.php';
 $order_id = $_GET['id'] ?? '';
 
 if (!$order_id) {
-    header("Location: /account");
-    exit;
+    redirect('/account');
 }
 
 // Access Control Logic
@@ -14,8 +13,7 @@ $user_id = $_SESSION['user_id'] ?? null;
 $isGuestSessionOrder = isset($_SESSION['last_orders']) && in_array($order_id, $_SESSION['last_orders']);
 
 if (!$user_id && !$isGuestSessionOrder) {
-    header("Location: /login?redirect=/order/" . urlencode($order_id));
-    exit;
+    redirect('/login?redirect=/order/' . urlencode($order_id));
 }
 
 try {
@@ -30,8 +28,7 @@ try {
     $order = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$order) {
-        header("Location: /account");
-        exit;
+        redirect('/account');
     }
 
     // Ownership Control: Owner OR Admin OR Store Owner OR Guest who just bought
@@ -49,8 +46,7 @@ try {
     }
 
     if (!$isOwner && !$isAdmin && !$isStoreOwner) {
-        header("Location: /account");
-        exit;
+        redirect('/account');
     }
 
     // Handle Status Update

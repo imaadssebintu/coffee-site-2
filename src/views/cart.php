@@ -26,8 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = "Error updating cart.";
     }
     
-    header("Location: /cart");
-    exit;
+    redirect('/cart');
 }
 
 require_once __DIR__ . '/../includes/header.php';
