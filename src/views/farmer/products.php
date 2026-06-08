@@ -168,7 +168,7 @@ $outOfStockCount = count(array_filter($products, fn($p) => !$p['in_stock'] || $p
     <header class="glass-header sticky top-0 z-30 flex items-center justify-between px-4 lg:px-8 py-3.5 shadow-sm">
         <div>
             <nav class="flex items-center gap-1.5 mb-0.5">
-                <a href="/farmer" class="text-[9px] font-bold text-indigo-500 uppercase tracking-widest hover:text-indigo-600 transition-colors">Portal</a>
+                <a href="<?php echo url('/farmer'); ?>" class="text-[9px] font-bold text-indigo-500 uppercase tracking-widest hover:text-indigo-600 transition-colors">Portal</a>
                 <i data-lucide="chevron-right" class="size-2.5 text-slate-300"></i>
                 <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Products</span>
             </nav>
@@ -273,7 +273,7 @@ $outOfStockCount = count(array_filter($products, fn($p) => !$p['in_stock'] || $p
                             <div class="flex items-center gap-3 min-w-0 flex-1">
                                 <div class="size-12 bg-slate-100 rounded-xl flex items-center justify-center overflow-hidden shrink-0 ring-1 ring-slate-100">
                                     <?php if ($main_img): ?>
-                                        <img src="<?php echo $main_img; ?>" alt="" class="w-full h-full object-cover">
+                                        <img src="<?php echo url($main_img); ?>" alt="" class="w-full h-full object-cover">
                                     <?php else: ?>
                                         <i data-lucide="image" class="size-5 text-slate-300"></i>
                                     <?php endif; ?>
@@ -358,7 +358,7 @@ $outOfStockCount = count(array_filter($products, fn($p) => !$p['in_stock'] || $p
                                     <div class="flex items-center gap-3">
                                         <div class="size-10 bg-slate-100 rounded-lg flex items-center justify-center overflow-hidden shrink-0">
                                             <?php if ($main_img): ?>
-                                                <img src="<?php echo $main_img; ?>" alt="" class="w-full h-full object-cover">
+                                                <img src="<?php echo url($main_img); ?>" alt="" class="w-full h-full object-cover">
                                             <?php else: ?>
                                                 <i data-lucide="image" class="size-5 text-slate-300"></i>
                                             <?php endif; ?>

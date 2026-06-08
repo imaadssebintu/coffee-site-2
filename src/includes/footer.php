@@ -35,10 +35,10 @@
                 <div>
                     <h3 class="text-[10px] font-bold text-amber-400 uppercase tracking-widest mb-4">Quick Links</h3>
                     <ul class="space-y-3">
-                        <li><a href="/" class="text-sm text-stone-400 hover:text-white transition-colors">Home</a></li>
-                        <li><a href="/shop" class="text-sm text-stone-400 hover:text-white transition-colors">Shop</a></li>
-                        <li><a href="/about" class="text-sm text-stone-400 hover:text-white transition-colors">Our Story</a></li>
-                        <li><a href="/contacts" class="text-sm text-stone-400 hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="<?php echo url('/'); ?>" class="text-sm text-stone-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="<?php echo url('/shop'); ?>" class="text-sm text-stone-400 hover:text-white transition-colors">Shop</a></li>
+                        <li><a href="<?php echo url('/about'); ?>" class="text-sm text-stone-400 hover:text-white transition-colors">Our Story</a></li>
+                        <li><a href="<?php echo url('/contacts'); ?>" class="text-sm text-stone-400 hover:text-white transition-colors">Contact</a></li>
                     </ul>
                 </div>
 
@@ -47,19 +47,19 @@
                     <h3 class="text-[10px] font-bold text-amber-400 uppercase tracking-widest mb-4">Account</h3>
                     <ul class="space-y-3">
                         <?php if (isset($_SESSION['user_id'])): ?>
-                            <li><a href="/dashboard" class="text-sm text-stone-400 hover:text-white transition-colors">Dashboard</a></li>
-                            <li><a href="/account" class="text-sm text-stone-400 hover:text-white transition-colors">My Profile</a></li>
-                            <li><a href="/cart" class="text-sm text-stone-400 hover:text-white transition-colors">Cart</a></li>
+                            <li><a href="<?php echo url('/dashboard'); ?>" class="text-sm text-stone-400 hover:text-white transition-colors">Dashboard</a></li>
+                            <li><a href="<?php echo url('/account'); ?>" class="text-sm text-stone-400 hover:text-white transition-colors">My Profile</a></li>
+                            <li><a href="<?php echo url('/cart'); ?>" class="text-sm text-stone-400 hover:text-white transition-colors">Cart</a></li>
                         <?php else: ?>
-                            <li><a href="/login" class="text-sm text-stone-400 hover:text-white transition-colors">Sign In</a></li>
-                            <li><a href="/register" class="text-sm text-stone-400 hover:text-white transition-colors">Create Account</a></li>
+                            <li><a href="<?php echo url('/login'); ?>" class="text-sm text-stone-400 hover:text-white transition-colors">Sign In</a></li>
+                            <li><a href="<?php echo url('/register'); ?>" class="text-sm text-stone-400 hover:text-white transition-colors">Create Account</a></li>
                         <?php endif; ?>
                         <?php if ($_SESSION['user_role'] ?? '' === 'ADMIN'): ?>
-                            <li><a href="/admin" class="text-sm text-amber-400 hover:text-amber-300 transition-colors font-semibold">Admin Panel</a></li>
+                            <li><a href="<?php echo url('/admin'); ?>" class="text-sm text-amber-400 hover:text-amber-300 transition-colors font-semibold">Admin Panel</a></li>
                         <?php elseif ($_SESSION['user_role'] ?? '' === 'FARMER'): ?>
-                            <li><a href="/farmer" class="text-sm text-emerald-400 hover:text-emerald-300 transition-colors font-semibold">Farmer Portal</a></li>
+                            <li><a href="<?php echo url('/farmer'); ?>" class="text-sm text-emerald-400 hover:text-emerald-300 transition-colors font-semibold">Farmer Portal</a></li>
                         <?php else: ?>
-                            <li><a href="/become-farmer" class="text-sm text-emerald-400 hover:text-emerald-300 transition-colors font-semibold">Sell Coffee</a></li>
+                            <li><a href="<?php echo url('/become-farmer'); ?>" class="text-sm text-emerald-400 hover:text-emerald-300 transition-colors font-semibold">Sell Coffee</a></li>
                         <?php endif; ?>
                     </ul>
                 </div>

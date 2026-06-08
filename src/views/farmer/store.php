@@ -139,14 +139,14 @@ $hide_footer = true;
     <header class="glass-header sticky top-0 z-30 flex items-center justify-between px-4 lg:px-8 py-3.5 shadow-sm">
         <div>
             <nav class="flex items-center gap-1.5 mb-0.5">
-                <a href="/farmer" class="text-[9px] font-bold text-indigo-500 uppercase tracking-widest hover:text-indigo-600 transition-colors">Portal</a>
+                <a href="<?php echo url('/farmer'); ?>" class="text-[9px] font-bold text-indigo-500 uppercase tracking-widest hover:text-indigo-600 transition-colors">Portal</a>
                 <i data-lucide="chevron-right" class="size-2.5 text-slate-300"></i>
                 <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Store</span>
             </nav>
             <h1 class="text-lg font-black text-slate-800 tracking-tight leading-none">Store Profile</h1>
         </div>
         <div class="flex items-center gap-3">
-            <a href="/shop/<?php echo htmlspecialchars($store['username']); ?>" target="_blank" class="hidden sm:flex items-center gap-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 px-3.5 py-2 rounded-xl text-[10px] font-bold transition-all shadow-sm">
+            <a href="<?php echo url('/shop/' . htmlspecialchars($store['username'])); ?>" target="_blank" class="hidden sm:flex items-center gap-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 px-3.5 py-2 rounded-xl text-[10px] font-bold transition-all shadow-sm">
                 <i data-lucide="external-link" class="size-3.5"></i>
                 View Storefront
             </a>
@@ -180,7 +180,7 @@ $hide_footer = true;
             <!-- Banner -->
             <div class="fade-in bg-white rounded-2xl border border-slate-200/60 overflow-hidden shadow-sm aspect-[4/1] relative group">
                 <?php if (!empty($store['banner'])): ?>
-                    <img src="<?php echo htmlspecialchars($store['banner']); ?>" class="w-full h-full object-cover">
+                    <img src="<?php echo htmlspecialchars(url($store['banner'])); ?>" class="w-full h-full object-cover">
                 <?php else: ?>
                     <div class="w-full h-full bg-gradient-to-br from-slate-50 to-slate-100 flex flex-col items-center justify-center text-slate-300">
                         <i data-lucide="image" class="size-10 mb-2 text-slate-200"></i>
@@ -205,7 +205,7 @@ $hide_footer = true;
                         <div class="md:w-1/3 flex flex-col items-center gap-5">
                             <div onclick="document.getElementById('logo-upload').click()" class="size-36 md:size-40 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 flex items-center justify-center relative overflow-hidden group shadow-inner cursor-pointer hover:border-indigo-300 hover:bg-indigo-50/30 transition-all">
                             <?php if (!empty($store['logo'])): ?>
-                                <img src="<?php echo htmlspecialchars($store['logo']); ?>" alt="Logo" class="max-h-full w-auto object-contain transition-transform duration-500 group-hover:scale-110">
+                                <img src="<?php echo htmlspecialchars(url($store['logo'])); ?>" alt="Logo" class="max-h-full w-auto object-contain transition-transform duration-500 group-hover:scale-110">
                             <?php else: ?>
                                 <div class="flex flex-col items-center gap-2">
                                     <i data-lucide="image-plus" class="size-9 text-slate-300 group-hover:text-indigo-400 transition-colors"></i>
@@ -260,7 +260,7 @@ $hide_footer = true;
                                 <div class="relative group">
                                     <div class="flex items-center justify-between mb-1.5 ml-1">
                                         <label class="text-[8px] font-black text-slate-400 uppercase tracking-widest">Account Email</label>
-                                        <a href="/account" class="text-[7px] font-bold text-indigo-400 hover:text-indigo-500 transition-colors uppercase tracking-widest">Change</a>
+                                        <a href="<?php echo url('/account'); ?>" class="text-[7px] font-bold text-indigo-400 hover:text-indigo-500 transition-colors uppercase tracking-widest">Change</a>
                                     </div>
                                     <div class="relative">
                                         <i data-lucide="mail" class="size-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300 pointer-events-none"></i>
@@ -272,7 +272,7 @@ $hide_footer = true;
                                 <div class="relative group">
                                     <div class="flex items-center justify-between mb-1.5 ml-1">
                                         <label class="text-[8px] font-black text-slate-400 uppercase tracking-widest">Contact Phone</label>
-                                        <a href="/account" class="text-[7px] font-bold text-indigo-400 hover:text-indigo-500 transition-colors uppercase tracking-widest">Change</a>
+                                        <a href="<?php echo url('/account'); ?>" class="text-[7px] font-bold text-indigo-400 hover:text-indigo-500 transition-colors uppercase tracking-widest">Change</a>
                                     </div>
                                     <div class="relative">
                                         <i data-lucide="phone" class="size-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300 pointer-events-none"></i>
@@ -321,7 +321,7 @@ $hide_footer = true;
                 </div>
                 <div class="bg-white rounded-xl border border-slate-200/60 p-3.5 shadow-sm">
                     <p class="text-[7px] font-black text-slate-400 uppercase tracking-widest">Store URL</p>
-                    <a href="/shop/<?php echo htmlspecialchars($store['username']); ?>" target="_blank" class="text-xs font-bold text-indigo-500 hover:text-indigo-600 transition-colors truncate block mt-0.5">
+                    <a href="<?php echo url('/shop/' . htmlspecialchars($store['username'])); ?>" target="_blank" class="text-xs font-bold text-indigo-500 hover:text-indigo-600 transition-colors truncate block mt-0.5">
                         /shop/<?php echo htmlspecialchars($store['username']); ?>
                     </a>
                 </div>

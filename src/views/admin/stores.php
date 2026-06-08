@@ -201,7 +201,7 @@ $statusClasses = [
                             <div class="flex items-center gap-3 min-w-0">
                                 <div class="size-10 bg-slate-100 rounded-xl flex items-center justify-center overflow-hidden border border-slate-100 flex-shrink-0">
                                     <?php if ($s['logo']): ?>
-                                        <img src="<?php echo htmlspecialchars($s['logo']); ?>" alt="" class="w-full h-full object-cover">
+                                        <img src="<?php echo htmlspecialchars(url($s['logo'])); ?>" alt="" class="w-full h-full object-cover">
                                     <?php else: ?>
                                         <span class="text-xs font-black text-slate-400"><?php echo strtoupper(substr($s['name'], 0, 1)); ?></span>
                                     <?php endif; ?>
@@ -283,7 +283,7 @@ $statusClasses = [
                                         <div class="flex items-center gap-3">
                                             <div class="size-10 bg-slate-100 rounded-xl flex items-center justify-center overflow-hidden border border-slate-100 flex-shrink-0">
                                                 <?php if ($s['logo']): ?>
-                                                    <img src="<?php echo htmlspecialchars($s['logo']); ?>" alt="" class="w-full h-full object-cover">
+                                                    <img src="<?php echo htmlspecialchars(url($s['logo'])); ?>" alt="" class="w-full h-full object-cover">
                                                 <?php else: ?>
                                                     <span class="text-xs font-black text-slate-400"><?php echo strtoupper(substr($s['name'], 0, 1)); ?></span>
                                                 <?php endif; ?>

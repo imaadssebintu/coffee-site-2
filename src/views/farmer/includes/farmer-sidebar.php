@@ -18,11 +18,11 @@ try {
 $isApproved = ($storeStatus === 'approved');
 
 $navItems = [
-    ['href' => '/farmer',          'icon' => 'layout-dashboard', 'label' => 'Dashboard',      'locked' => false],
-    ['href' => '/farmer/products', 'icon' => 'package',           'label' => 'My Products',   'locked' => !$isApproved],
-    ['href' => '/farmer/orders',   'icon' => 'shopping-cart',     'label' => 'Farmer Orders', 'locked' => !$isApproved],
-    ['href' => '/farmer/store',    'icon' => 'store',             'label' => 'Farmer Store',  'locked' => !$isApproved],
-    ['href' => '/farmer/settings', 'icon' => 'settings',          'label' => 'Settings',      'locked' => !$isApproved],
+    ['href' => url('/farmer'),          'icon' => 'layout-dashboard', 'label' => 'Dashboard',      'locked' => false],
+    ['href' => url('/farmer/products'), 'icon' => 'package',           'label' => 'My Products',   'locked' => !$isApproved],
+    ['href' => url('/farmer/orders'),   'icon' => 'shopping-cart',     'label' => 'Farmer Orders', 'locked' => !$isApproved],
+    ['href' => url('/farmer/store'),    'icon' => 'store',             'label' => 'Farmer Store',  'locked' => !$isApproved],
+    ['href' => url('/farmer/settings'), 'icon' => 'settings',          'label' => 'Settings',      'locked' => !$isApproved],
 ];
 ?>
 
@@ -125,7 +125,7 @@ $navItems = [
         <div class="absolute -top-px left-4 right-4 h-px bg-gradient-to-r from-transparent via-emerald-500/10 to-transparent"></div>
 
         <!-- Back to site -->
-        <a href="/" class="relative flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:text-white transition-all duration-200 group overflow-hidden mb-0.5">
+        <a href="<?php echo url('/'); ?>" class="relative flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:text-white transition-all duration-200 group overflow-hidden mb-0.5">
             <div class="absolute inset-0 bg-slate-800/0 group-hover:bg-slate-800/60 rounded-xl transition-all duration-200"></div>
             <div class="relative z-10 flex items-center gap-3">
                 <i data-lucide="arrow-left" class="size-[16px] flex-shrink-0 text-slate-500 group-hover:text-white transition-colors"></i>
@@ -133,7 +133,7 @@ $navItems = [
             </div>
         </a>
         <!-- Logout -->
-        <a href="/logout" class="relative flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-red-400/70 hover:text-red-400 transition-all duration-200 group overflow-hidden mb-2.5">
+        <a href="<?php echo url('/logout'); ?>" class="relative flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-red-400/70 hover:text-red-400 transition-all duration-200 group overflow-hidden mb-2.5">
             <div class="absolute inset-0 bg-red-500/0 group-hover:bg-red-500/10 rounded-xl transition-all duration-200"></div>
             <div class="relative z-10 flex items-center gap-3">
                 <i data-lucide="log-out" class="size-[16px] flex-shrink-0 text-red-400/50 group-hover:text-red-400 transition-colors"></i>

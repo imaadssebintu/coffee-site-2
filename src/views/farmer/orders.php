@@ -112,7 +112,7 @@ $hide_footer = true;
     <header class="glass-header sticky top-0 z-30 flex items-center justify-between px-4 lg:px-8 py-3.5 shadow-sm">
         <div>
             <nav class="flex items-center gap-1.5 mb-0.5">
-                <a href="/farmer" class="text-[9px] font-bold text-indigo-500 uppercase tracking-widest hover:text-indigo-600 transition-colors">Portal</a>
+                <a href="<?php echo url('/farmer'); ?>" class="text-[9px] font-bold text-indigo-500 uppercase tracking-widest hover:text-indigo-600 transition-colors">Portal</a>
                 <i data-lucide="chevron-right" class="size-2.5 text-slate-300"></i>
                 <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Orders</span>
             </nav>

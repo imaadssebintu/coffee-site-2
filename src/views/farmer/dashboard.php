@@ -199,7 +199,7 @@ $stats = [
                             <p class="text-xs font-bold text-slate-300">Waiting for Admin Approval</p>
                         </div>
                     </div>
-                    <a href="/logout" class="block mt-10 text-[10px] font-black text-slate-600 hover:text-red-400 uppercase tracking-widest transition-colors">Logout Account</a>
+                    <a href="<?php echo url('/logout'); ?>" class="block mt-10 text-[10px] font-black text-slate-600 hover:text-red-400 uppercase tracking-widest transition-colors">Logout Account</a>
                 </div>
             </div>
         </div>
@@ -300,17 +300,17 @@ $stats = [
                             <h3 class="text-sm font-black">Quick Actions</h3>
                         </div>
                         <div class="grid grid-cols-1 gap-2.5">
-                            <a href="/farmer/products" class="flex items-center gap-3 bg-white/10 hover:bg-white/20 p-3 rounded-xl text-xs font-bold transition-all group">
+                            <a href="<?php echo url('/farmer/products'); ?>" class="flex items-center gap-3 bg-white/10 hover:bg-white/20 p-3 rounded-xl text-xs font-bold transition-all group">
                                 <i data-lucide="plus-circle" class="size-4 shrink-0 group-hover:scale-110 transition-transform"></i>
                                 <span>Add New Product</span>
                                 <i data-lucide="arrow-right" class="size-3 ml-auto text-white/40"></i>
                             </a>
-                            <a href="/farmer/orders" class="flex items-center gap-3 bg-white/10 hover:bg-white/20 p-3 rounded-xl text-xs font-bold transition-all group">
+                            <a href="<?php echo url('/farmer/orders'); ?>" class="flex items-center gap-3 bg-white/10 hover:bg-white/20 p-3 rounded-xl text-xs font-bold transition-all group">
                                 <i data-lucide="shopping-cart" class="size-4 shrink-0 group-hover:scale-110 transition-transform"></i>
                                 <span>View Orders</span>
                                 <i data-lucide="arrow-right" class="size-3 ml-auto text-white/40"></i>
                             </a>
-                            <a href="/farmer/store" class="flex items-center gap-3 bg-white/10 hover:bg-white/20 p-3 rounded-xl text-xs font-bold transition-all group">
+                            <a href="<?php echo url('/farmer/store'); ?>" class="flex items-center gap-3 bg-white/10 hover:bg-white/20 p-3 rounded-xl text-xs font-bold transition-all group">
                                 <i data-lucide="store" class="size-4 shrink-0 group-hover:scale-110 transition-transform"></i>
                                 <span>Manage Store</span>
                                 <i data-lucide="arrow-right" class="size-3 ml-auto text-white/40"></i>

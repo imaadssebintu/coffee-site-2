@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
 
                 $success = 'Login successful! Redirecting...';
-                header("Refresh: 2; url=$redirectUrl");
+                header("Refresh: 2; url=" . url($redirectUrl));
             } else {
                 $error = 'Invalid email or password.';
             }

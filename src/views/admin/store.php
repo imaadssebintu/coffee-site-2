@@ -131,7 +131,7 @@ $hide_footer = true;
             <!-- Banner Preview -->
             <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm aspect-[4/1] relative group">
                 <?php if (!empty($store['banner'])): ?>
-                    <img src="<?php echo htmlspecialchars($store['banner']); ?>" class="w-full h-full object-cover">
+                    <img src="<?php echo htmlspecialchars(url($store['banner'])); ?>" class="w-full h-full object-cover">
                 <?php else: ?>
                     <div class="w-full h-full bg-slate-50 flex flex-col items-center justify-center text-slate-300">
                         <i data-lucide="image" class="size-12 mb-2"></i>
@@ -154,7 +154,7 @@ $hide_footer = true;
                         <div class="md:w-1/3 flex flex-col items-center gap-6">
                             <div onclick="document.getElementById('logo-upload').click()" class="size-40 bg-slate-50 rounded-3xl border-2 border-dashed border-slate-200 flex items-center justify-center relative overflow-hidden group shadow-inner cursor-pointer hover:border-indigo-300 hover:bg-indigo-50/30 transition-all">
                             <?php if (!empty($store['logo'])): ?>
-                                <img src="<?php echo htmlspecialchars($store['logo']); ?>" alt="Logo" class="max-h-full w-auto object-contain transition-transform duration-500 group-hover:scale-110">
+                                <img src="<?php echo htmlspecialchars(url($store['logo'])); ?>" alt="Logo" class="max-h-full w-auto object-contain transition-transform duration-500 group-hover:scale-110">
                             <?php else: ?>
                                 <div class="flex flex-col items-center gap-2">
                                     <i data-lucide="image-plus" class="size-10 text-slate-300 group-hover:text-indigo-400 transition-colors"></i>

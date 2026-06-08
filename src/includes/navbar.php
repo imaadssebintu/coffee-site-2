@@ -11,7 +11,7 @@ if (isset($_SESSION['cart']) && is_array($_SESSION['cart'])) {
         <div class="flex items-center justify-between max-w-7xl mx-auto py-3 transition-all">
 
             <!-- Logo -->
-            <a href="/" class="relative flex items-center gap-2 group shrink-0">
+            <a href="<?php echo url('/'); ?>" class="relative flex items-center gap-2 group shrink-0">
                 <div class="size-9 bg-gradient-to-br from-amber-800 to-amber-900 rounded-xl flex items-center justify-center shadow-lg shadow-amber-900/20 group-hover:shadow-amber-900/30 group-hover:scale-105 transition-all duration-300">
                     <i data-lucide="coffee" class="size-5 text-white"></i>
                 </div>
@@ -34,13 +34,13 @@ if (isset($_SESSION['cart']) && is_array($_SESSION['cart'])) {
 
             <!-- Desktop Menu -->
             <div class="hidden sm:flex items-center gap-1 lg:gap-2">
-                <a href="/" class="px-3 lg:px-4 py-2 rounded-xl text-[11px] font-bold transition-all <?php echo $isHome ? 'text-amber-900 bg-amber-50' : 'text-stone-500 hover:text-stone-800 hover:bg-stone-50'; ?>">Home</a>
-                <a href="/shop" class="px-3 lg:px-4 py-2 rounded-xl text-[11px] font-bold transition-all <?php echo $isShop ? 'text-amber-900 bg-amber-50' : 'text-stone-500 hover:text-stone-800 hover:bg-stone-50'; ?>">Shop</a>
-                <a href="/about" class="px-3 lg:px-4 py-2 rounded-xl text-[11px] font-bold transition-all <?php echo $isAbout ? 'text-amber-900 bg-amber-50' : 'text-stone-500 hover:text-stone-800 hover:bg-stone-50'; ?>">Our Story</a>
-                <a href="/contacts" class="px-3 lg:px-4 py-2 rounded-xl text-[11px] font-bold transition-all <?php echo $isContact ? 'text-amber-900 bg-amber-50' : 'text-stone-500 hover:text-stone-800 hover:bg-stone-50'; ?>">Contact</a>
+                <a href="<?php echo url('/'); ?>" class="px-3 lg:px-4 py-2 rounded-xl text-[11px] font-bold transition-all <?php echo $isHome ? 'text-amber-900 bg-amber-50' : 'text-stone-500 hover:text-stone-800 hover:bg-stone-50'; ?>">Home</a>
+                <a href="<?php echo url('/shop'); ?>" class="px-3 lg:px-4 py-2 rounded-xl text-[11px] font-bold transition-all <?php echo $isShop ? 'text-amber-900 bg-amber-50' : 'text-stone-500 hover:text-stone-800 hover:bg-stone-50'; ?>">Shop</a>
+                <a href="<?php echo url('/about'); ?>" class="px-3 lg:px-4 py-2 rounded-xl text-[11px] font-bold transition-all <?php echo $isAbout ? 'text-amber-900 bg-amber-50' : 'text-stone-500 hover:text-stone-800 hover:bg-stone-50'; ?>">Our Story</a>
+                <a href="<?php echo url('/contacts'); ?>" class="px-3 lg:px-4 py-2 rounded-xl text-[11px] font-bold transition-all <?php echo $isContact ? 'text-amber-900 bg-amber-50' : 'text-stone-500 hover:text-stone-800 hover:bg-stone-50'; ?>">Contact</a>
                 
                 <!-- Search -->
-                <form action="/shop" method="GET" class="hidden xl:flex items-center w-44 text-sm gap-2 bg-stone-50 px-3.5 py-2 rounded-xl border border-stone-200 focus-within:border-amber-300 focus-within:bg-white focus-within:shadow-sm transition-all ml-2">
+                <form action="<?php echo url('/shop'); ?>" method="GET" class="hidden xl:flex items-center w-44 text-sm gap-2 bg-stone-50 px-3.5 py-2 rounded-xl border border-stone-200 focus-within:border-amber-300 focus-within:bg-white focus-within:shadow-sm transition-all ml-2">
                     <i data-lucide="search" class="size-[14px] text-stone-400 shrink-0"></i>
                     <input class="w-full bg-transparent outline-none placeholder:text-stone-400 text-xs font-medium" 
                            type="text" name="search" placeholder="Search beans..." 
@@ -51,7 +51,7 @@ if (isset($_SESSION['cart']) && is_array($_SESSION['cart'])) {
             <!-- Right Section -->
             <div class="flex items-center gap-2 sm:gap-3">
                 <!-- Cart -->
-                <a href="/cart" class="relative size-9 flex items-center justify-center bg-stone-50 hover:bg-stone-100 rounded-xl transition-all border border-stone-200">
+                <a href="<?php echo url('/cart'); ?>" class="relative size-9 flex items-center justify-center bg-stone-50 hover:bg-stone-100 rounded-xl transition-all border border-stone-200">
                     <i data-lucide="shopping-bag" class="size-[16px] text-stone-600"></i>
                     <?php if ($cartCount > 0): ?>
                         <span class="absolute -top-1.5 -right-1.5 text-[8px] text-white bg-amber-900 size-4.5 rounded-full flex items-center justify-center font-black shadow-sm border-2 border-white min-w-[18px] h-[18px] px-1">
@@ -79,34 +79,34 @@ if (isset($_SESSION['cart']) && is_array($_SESSION['cart'])) {
                                 </div>
                                 
                                 <?php if ($_SESSION['user_role'] === 'ADMIN'): ?>
-                                    <a href="/admin" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[10px] font-bold text-amber-900 bg-amber-50/50 hover:bg-amber-50 transition-colors">
+                                    <a href="<?php echo url('/admin'); ?>" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[10px] font-bold text-amber-900 bg-amber-50/50 hover:bg-amber-50 transition-colors">
                                         <i data-lucide="shield-check" class="size-4"></i> Admin Panel
                                     </a>
                                 <?php elseif ($_SESSION['user_role'] === 'FARMER'): ?>
-                                    <a href="/farmer" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[10px] font-bold text-emerald-700 bg-emerald-50/50 hover:bg-emerald-50 transition-colors">
+                                    <a href="<?php echo url('/farmer'); ?>" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[10px] font-bold text-emerald-700 bg-emerald-50/50 hover:bg-emerald-50 transition-colors">
                                         <i data-lucide="layout-dashboard" class="size-4"></i> Farmer Portal
                                     </a>
                                 <?php endif; ?>
 
-                                <a href="/dashboard" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[10px] font-bold text-stone-600 hover:bg-stone-50 transition-colors">
+                                <a href="<?php echo url('/dashboard'); ?>" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[10px] font-bold text-stone-600 hover:bg-stone-50 transition-colors">
                                     <i data-lucide="layout-dashboard" class="size-4"></i> My Dashboard
                                 </a>
-                                <a href="/account" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[10px] font-bold text-stone-600 hover:bg-stone-50 transition-colors">
+                                <a href="<?php echo url('/account'); ?>" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[10px] font-bold text-stone-600 hover:bg-stone-50 transition-colors">
                                     <i data-lucide="user-circle" class="size-4"></i> Account
                                 </a>
                                 <div class="h-px bg-stone-50 my-1"></div>
-                                <a href="/logout" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[10px] font-bold text-red-500 hover:bg-red-50 transition-colors">
+                                <a href="<?php echo url('/logout'); ?>" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[10px] font-bold text-red-500 hover:bg-red-50 transition-colors">
                                     <i data-lucide="log-out" class="size-4"></i> Sign Out
                                 </a>
                             </div>
                         </div>
                     </div>
                 <?php else: ?>
-                    <a href="/register" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-amber-900 hover:bg-amber-800 text-white rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all shadow-lg shadow-amber-900/20">
+                    <a href="<?php echo url('/register'); ?>" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-amber-900 hover:bg-amber-800 text-white rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all shadow-lg shadow-amber-900/20">
                         <i data-lucide="store" class="size-3.5"></i>
                         Sell
                     </a>
-                    <a href="/login" class="px-4 py-2 text-[10px] font-bold text-stone-600 hover:text-stone-900 uppercase tracking-wider transition-all">
+                    <a href="<?php echo url('/login'); ?>" class="px-4 py-2 text-[10px] font-bold text-stone-600 hover:text-stone-900 uppercase tracking-wider transition-all">
                         Sign In
                     </a>
                 <?php endif; ?>
@@ -120,42 +120,42 @@ if (isset($_SESSION['cart']) && is_array($_SESSION['cart'])) {
         
         <!-- Mobile Dropdown -->
         <div id="mobile-menu" class="hidden sm:hidden pb-6 pt-4 border-t border-stone-100 mt-2 space-y-1">
-            <form action="/shop" method="GET" class="flex items-center gap-2 bg-stone-50 border border-stone-200 px-4 py-2.5 rounded-xl mb-4">
+            <form action="<?php echo url('/shop'); ?>" method="GET" class="flex items-center gap-2 bg-stone-50 border border-stone-200 px-4 py-2.5 rounded-xl mb-4">
                 <i data-lucide="search" class="size-4 text-stone-400 shrink-0"></i>
                 <input class="w-full bg-transparent outline-none text-xs font-medium placeholder:text-stone-400" type="text" name="search" placeholder="Search beans..." value="<?php echo isset($_GET['search']) ? htmlspecialchars($_GET['search']) : ''; ?>" required />
             </form>
             
-            <a href="/" class="block px-4 py-2.5 rounded-xl text-xs font-bold transition-colors <?php echo $isHome ? 'text-stone-800 bg-stone-50' : 'text-stone-500 hover:text-stone-800 hover:bg-stone-50'; ?>">Home</a>
-            <a href="/shop" class="block px-4 py-2.5 rounded-xl text-xs font-bold transition-colors <?php echo $isShop ? 'text-stone-800 bg-stone-50' : 'text-stone-500 hover:text-stone-800 hover:bg-stone-50'; ?>">Shop</a>
-            <a href="/about" class="block px-4 py-2.5 rounded-xl text-xs font-bold transition-colors <?php echo $isAbout ? 'text-stone-800 bg-stone-50' : 'text-stone-500 hover:text-stone-800 hover:bg-stone-50'; ?>">Our Story</a>
-            <a href="/contacts" class="block px-4 py-2.5 rounded-xl text-xs font-bold transition-colors <?php echo $isContact ? 'text-stone-800 bg-stone-50' : 'text-stone-500 hover:text-stone-800 hover:bg-stone-50'; ?>">Contact</a>
+            <a href="<?php echo url('/'); ?>" class="block px-4 py-2.5 rounded-xl text-xs font-bold transition-colors <?php echo $isHome ? 'text-stone-800 bg-stone-50' : 'text-stone-500 hover:text-stone-800 hover:bg-stone-50'; ?>">Home</a>
+            <a href="<?php echo url('/shop'); ?>" class="block px-4 py-2.5 rounded-xl text-xs font-bold transition-colors <?php echo $isShop ? 'text-stone-800 bg-stone-50' : 'text-stone-500 hover:text-stone-800 hover:bg-stone-50'; ?>">Shop</a>
+            <a href="<?php echo url('/about'); ?>" class="block px-4 py-2.5 rounded-xl text-xs font-bold transition-colors <?php echo $isAbout ? 'text-stone-800 bg-stone-50' : 'text-stone-500 hover:text-stone-800 hover:bg-stone-50'; ?>">Our Story</a>
+            <a href="<?php echo url('/contacts'); ?>" class="block px-4 py-2.5 rounded-xl text-xs font-bold transition-colors <?php echo $isContact ? 'text-stone-800 bg-stone-50' : 'text-stone-500 hover:text-stone-800 hover:bg-stone-50'; ?>">Contact</a>
             
             <div class="h-px bg-stone-50 my-3"></div>
             
             <?php if (!isset($_SESSION['user_role']) || $_SESSION['user_role'] === 'USER'): ?>
-                <a href="<?php echo isset($_SESSION['user_id']) ? '/become-farmer' : '/register'; ?>" class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-amber-900 hover:bg-amber-50 rounded-xl transition-colors">
+                <a href="<?php echo isset($_SESSION['user_id']) ? url('/become-farmer') : url('/register'); ?>" class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-amber-900 hover:bg-amber-50 rounded-xl transition-colors">
                     <i data-lucide="store" class="size-4"></i> Start Selling
                 </a>
             <?php endif; ?>
 
             <?php if (isset($_SESSION['user_id'])): ?>
-                <a href="/account" class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-stone-500 hover:text-stone-800 hover:bg-stone-50 rounded-xl transition-colors">
+                <a href="<?php echo url('/account'); ?>" class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-stone-500 hover:text-stone-800 hover:bg-stone-50 rounded-xl transition-colors">
                     <i data-lucide="settings" class="size-4"></i> Account
                 </a>
-                <a href="/dashboard" class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-indigo-600 hover:bg-indigo-50 rounded-xl transition-colors">
+                <a href="<?php echo url('/dashboard'); ?>" class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-indigo-600 hover:bg-indigo-50 rounded-xl transition-colors">
                     <i data-lucide="layout-dashboard" class="size-4"></i> Dashboard
                 </a>
                 <?php if ($_SESSION['user_role'] === 'ADMIN'): ?>
-                    <a href="/admin" class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-amber-900 hover:bg-amber-50 rounded-xl transition-colors">
+                    <a href="<?php echo url('/admin'); ?>" class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-amber-900 hover:bg-amber-50 rounded-xl transition-colors">
                         <i data-lucide="shield-check" class="size-4"></i> Admin
                     </a>
                 <?php elseif ($_SESSION['user_role'] === 'FARMER'): ?>
-                    <a href="/farmer" class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-emerald-700 hover:bg-emerald-50 rounded-xl transition-colors">
+                    <a href="<?php echo url('/farmer'); ?>" class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-emerald-700 hover:bg-emerald-50 rounded-xl transition-colors">
                         <i data-lucide="layout-dashboard" class="size-4"></i> Farmer Portal
                     </a>
                 <?php endif; ?>
                 <div class="h-px bg-stone-50 my-1"></div>
-                <a href="/logout" class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 rounded-xl transition-colors">
+                <a href="<?php echo url('/logout'); ?>" class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 rounded-xl transition-colors">
                     <i data-lucide="log-out" class="size-4"></i> Sign Out
                 </a>
             <?php endif; ?>

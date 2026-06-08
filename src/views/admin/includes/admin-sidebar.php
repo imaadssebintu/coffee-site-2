@@ -6,14 +6,14 @@ $adminEmail = $_SESSION['user_email'] ?? '';
 $adminInitial = strtoupper(substr($adminName, 0, 1));
 
 $navItems = [
-    ['href' => '/admin',          'icon' => 'layout-dashboard', 'label' => 'Dashboard'],
-    ['href' => '/admin/products',   'icon' => 'package',           'label' => 'Products'],
-    ['href' => '/admin/categories', 'icon' => 'layers',            'label' => 'Categories'],
-    ['href' => '/admin/orders',     'icon' => 'shopping-cart',     'label' => 'Orders'],
-    ['href' => '/admin/store',      'icon' => 'store',             'label' => 'My Store'],
-    ['href' => '/admin/users',    'icon' => 'users',             'label' => 'Users'],
-    ['href' => '/admin/stores',   'icon' => 'building-2',        'label' => 'Stores'],
-    ['href' => '/admin/settings', 'icon' => 'settings',          'label' => 'Settings'],
+    ['href' => url('/admin'),          'icon' => 'layout-dashboard', 'label' => 'Dashboard'],
+    ['href' => url('/admin/products'),   'icon' => 'package',           'label' => 'Products'],
+    ['href' => url('/admin/categories'), 'icon' => 'layers',            'label' => 'Categories'],
+    ['href' => url('/admin/orders'),     'icon' => 'shopping-cart',     'label' => 'Orders'],
+    ['href' => url('/admin/store'),      'icon' => 'store',             'label' => 'My Store'],
+    ['href' => url('/admin/users'),    'icon' => 'users',             'label' => 'Users'],
+    ['href' => url('/admin/stores'),   'icon' => 'building-2',        'label' => 'Stores'],
+    ['href' => url('/admin/settings'), 'icon' => 'settings',          'label' => 'Settings'],
 ];
 ?>
 
@@ -103,7 +103,7 @@ $navItems = [
         <div class="absolute -top-px left-4 right-4 h-px bg-gradient-to-r from-transparent via-indigo-500/10 to-transparent"></div>
 
         <!-- Back to site -->
-        <a href="/" class="relative flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:text-white transition-all duration-200 group overflow-hidden mb-0.5">
+        <a href="<?php echo url('/'); ?>" class="relative flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:text-white transition-all duration-200 group overflow-hidden mb-0.5">
             <div class="absolute inset-0 bg-slate-800/0 group-hover:bg-slate-800/60 rounded-xl transition-all duration-200"></div>
             <div class="relative z-10 flex items-center gap-3">
                 <i data-lucide="arrow-left" class="size-[16px] flex-shrink-0 text-slate-500 group-hover:text-white transition-colors"></i>
@@ -111,7 +111,7 @@ $navItems = [
             </div>
         </a>
         <!-- Logout -->
-        <a href="/logout" class="relative flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-red-400/70 hover:text-red-400 transition-all duration-200 group overflow-hidden mb-2.5">
+        <a href="<?php echo url('/logout'); ?>" class="relative flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-red-400/70 hover:text-red-400 transition-all duration-200 group overflow-hidden mb-2.5">
             <div class="absolute inset-0 bg-red-500/0 group-hover:bg-red-500/10 rounded-xl transition-all duration-200"></div>
             <div class="relative z-10 flex items-center gap-3">
                 <i data-lucide="log-out" class="size-[16px] flex-shrink-0 text-red-400/50 group-hover:text-red-400 transition-colors"></i>

@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt = $conn->prepare("INSERT INTO users (id, name, username, email, password, role) VALUES (?, ?, ?, ?, ?, 'USER')");
                 if ($stmt->execute([$id, $name, $username, $email, $hashedPassword])) {
                     $success = 'Account created successfully! Redirecting to login...';
-                    header("Refresh: 2; url=/login");
+                    header("Refresh: 2; url=" . url('/login'));
                 } else {
                     $error = 'Something went wrong. Please try again.';
                 }

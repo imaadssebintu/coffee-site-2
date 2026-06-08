@@ -237,7 +237,7 @@ $out_of_stock_count = count(array_filter($products, fn($p) => $p['stock_count'] 
                     <div class="flex items-start gap-3">
                         <div class="size-14 bg-slate-100 rounded-xl flex items-center justify-center overflow-hidden shrink-0 border border-slate-100">
                             <?php if ($main_img): ?>
-                                <img src="<?php echo $main_img; ?>" alt="" class="w-full h-full object-cover">
+                                <img src="<?php echo url($main_img); ?>" alt="" class="w-full h-full object-cover">
                             <?php else: ?>
                                 <i data-lucide="image" class="size-6 text-slate-300"></i>
                             <?php endif; ?>
@@ -300,7 +300,7 @@ $out_of_stock_count = count(array_filter($products, fn($p) => $p['stock_count'] 
                                     <div class="flex items-center gap-3" data-search="<?php echo strtolower(htmlspecialchars($p['name'])); ?>">
                                         <div class="size-10 bg-slate-100 rounded-xl flex items-center justify-center overflow-hidden flex-shrink-0 border border-slate-100">
                                             <?php if ($main_img): ?>
-                                                <img src="<?php echo $main_img; ?>" alt="" class="w-full h-full object-cover">
+                                                <img src="<?php echo url($main_img); ?>" alt="" class="w-full h-full object-cover">
                                             <?php else: ?>
                                                 <i data-lucide="image" class="size-4 text-slate-300"></i>
                                             <?php endif; ?>
